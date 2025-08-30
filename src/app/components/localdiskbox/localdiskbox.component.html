@@ -1,0 +1,224 @@
+<div class="banner-boxx"  *ngIf="loadingBanner==1"  >
+  <app-loading-banner />
+</div>
+<div class="main">
+  <div class="video-box" *ngIf="viframe_active">
+    <div class="sub-box">
+      <div class="cross" (click)="videoClose()"  >
+         <img src="icon/other/delete_2.png" alt="" />
+      </div>
+      <video controls autoplay></video>
+    </div>
+  </div>
+
+  <app-dialog-box *ngIf="showOptionDialogBox">
+    <div class="frame" *ngIf="showOptionDialogBox?.type == 'C_folder'">
+      <div class="button-box">
+        <div class="button" (click)="onClose()">close</div>
+      </div>
+      <div class="head-box">Create New Folder</div>
+      <div class="input-box">
+        <div class="input">
+          <input
+            type="text"
+            placeholder="name"
+            [(ngModel)]="new_folder_label"
+          />
+        </div>
+        <div class="input button" (click)="newFolder()">Create Folder</div>
+      </div>
+    </div>
+
+    <div class="frame" *ngIf="showOptionDialogBox?.type == 'access_d'">
+      <div class="button-box">
+        <div class="button" (click)="onClose()">close</div>
+      </div>
+      <div class="head-box extraTransforom">Access denied</div>
+      <div class="input-box">
+        <p class="actxt">You do not have permission to read this file.</p>
+      </div>
+    </div>
+
+    <!-- <div class="frame"  *ngIf="showOptionDialogBox?.type == 'upload'"></div> -->
+    <div class="frame upload" *ngIf="showOptionDialogBox?.type == 'upload'">
+      <div class="head">File Uploding</div>
+      <div class="counter">
+        {{ showOptionDialogBox?.currentitemCount }}/{{
+          showOptionDialogBox?.totalitemCount
+        }}
+      </div>
+      <div class="rate">{{ showOptionDialogBox?.process }}</div>
+      <div class="bar">
+        <div class="progress" [style]="{ width: showOptionDialogBox?.process }">
+          <div class="flowEffect"></div>
+        </div>
+      </div>
+      <div class="rate filename">{{ showOptionDialogBox?.name }}</div>
+    </div>
+    <!-- <div class="frame"  *ngIf="showOptionDialogBox.type == 'PP'" >
+
+      </div> -->
+  </app-dialog-box>
+
+  <div class="path-box">
+    <div class="option-frame" *ngIf="pathOptionActive">
+      <div
+        *ngFor="
+          let item of storeLink.length ==0?  [
+            
+           
+  
+            
+      
+             {
+              icon: 'icon/other/paste.png',
+              txt: 'Path Copy',
+              type: 'PC',
+            },
+             {
+              icon: 'icon/other/paste (1).png',
+              txt: 'Path Paste',
+              type: 'PP',
+            },
+          ]:[
+            
+           
+  
+            {
+              icon: 'icon/other/Group 98.png',
+              txt: 'New Folder',
+              type: 'C_folder',
+            },
+             {
+              icon: 'icon/other/inbox.png',
+              txt: 'Upload',
+              type: 'upload',
+              id:'file'
+            },
+             {
+              icon: 'icon/other/paste.png',
+              txt: 'Path Copy',
+              type: 'PC',
+            },
+             {
+              icon: 'icon/other/paste (1).png',
+              txt: 'Path Paste',
+              type: 'PP',
+            },
+          ]
+        "
+        (click)="showOptions(item)"
+      >
+        <label for="file" class="item" *ngIf="item.id == 'file'">
+          <input
+            type="file"
+            *ngIf="item.id == 'file'"
+            [id]="item.id"
+            class="file"
+            multiple
+            (change)="onFileSelected($event)"
+          />
+          <div class="icon">
+            <img [src]="item.icon" alt="" />
+          </div>
+          <div class="txt">{{ item.txt }}</div>
+        </label>
+
+        <label class="item" *ngIf="item.id != 'file'">
+          <div class="icon">
+            <img [src]="item.icon" alt="" />
+          </div>
+          <div class="txt">{{ item.txt }}</div>
+        </label>
+      </div>
+
+      <!-- <label for=""></label> -->
+    </div>
+    <div class="path-ops">
+      <div class="item" (click)="backwardPath()">
+        <img src="icon/other/right-arrow.png" alt="" />
+      </div>
+      <div class="item" (click)="onActivePathOption()">
+        <img src="icon/other/abstract.png" alt="" />
+      </div>
+    </div>
+    <div class="path-list">
+      <div class="path-item">
+        <div class="icon">
+          <img src="icon/other/88811_drive_hard_icon.png" alt="" />
+        </div>
+        <div class="txt">ROOT</div>
+      </div>
+      <div class="path-item" *ngFor="let item of storeLink">
+        <div class="icon"><img src="icon/other/Group 98.png" alt="" /></div>
+        <div class="txt">{{ item }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="disk-item"
+    *ngIf="fileInfo && fileInfo?.isroot"
+    (click)="onClosePathOption()"
+  >
+    <div class="disk" *ngFor="let item of fileInfo?.data; let i = index">
+      <div class="option-icon" (click)="showInfo(item)">
+        <img src="icon/other/alerttriangleoutline_110836.png" alt="" />
+      </div>
+
+      <div class="f-box" (click)="activeIndex(i, item)">
+        <div class="miter">
+          <app-miter001
+            [fitContainer]="true"
+            icon="icon/other/88811_drive_hard_icon.png"
+            [mainRate]="(item?.use_side / item.total_side) * 100"
+          />
+        </div>
+        <div class="head">Local Disk:{{ onTriming(item?.diskname) }}</div>
+        <div class="side-box">
+          <div class="sx">
+            <div class="item label-txt">Used</div>
+            <div class="item">{{ formatSize(item?.use_side) }}</div>
+          </div>
+          <div class="sx">
+            <div class="item label-txt">Free</div>
+            <div class="item">{{ formatSize(item?.free_side) }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="file-list" *ngIf="fileInfo && !fileInfo?.isroot && fileInfo.data">
+    <div
+      class="file-item"
+      *ngFor="let item of fileInfo.data.items"
+      (click)="trableByFolder(item.name, item)"
+    >
+      <div class="close-txt">Delete</div>
+      <div class="icon">
+        <app-file-with-ext
+          *ngIf="item.type != 'FOLDER'"
+          [lable]="item.ext.replace('.', '')"
+        />
+        <div class="ex-m">
+          <img
+            src="icon/other/Group 98.png"
+            alt=""
+            *ngIf="item.type == 'FOLDER'"
+          />
+        </div>
+      </div>
+      <div class="text-box">
+        <div class="name">{{ item.name }}</div>
+        <div class="time">{{ item.created }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+   {
+              icon: 'icon/other/trash-icon.png',
+              txt: 'Delete',
+            }, -->

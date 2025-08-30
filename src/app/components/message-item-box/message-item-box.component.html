@@ -1,0 +1,222 @@
+<div class="main">
+  <div class="option-select-box"  *ngIf="show_options" (click)="onActive()">
+    <div class="option-select-sub-box"  >
+      <div class="option-select-sub-box-item" (click)="onDeleteMsgOneUser()" >
+        <div class="icon">
+          <img src="icon/other/trash-icon.png" alt="" />
+        </div>
+        <div class="txt">remove from you</div>
+      </div>
+      <div class="option-select-sub-box-item" *ngIf="me_c"  (click)="onDeleteMsg()" >
+        <div class="icon">
+          <img src="icon/other/delete-user-icon.png" alt="" />
+        </div>
+        <div class="txt">remove from both side</div>
+      </div>
+    </div>
+  </div>
+  <div class="part">
+    <div class="sub-part">
+      <div class="profile">
+        <img
+          *ngIf="me_c"
+          src="icon/other/e4246d0c-bef9-4c10-a903-d45344428107.jpg"
+          alt=""
+        />
+        <img
+          *ngIf="!me_c"
+          class="p"
+          src="icon/other/ad3bf027-e85b-4cad-ab5f-80a25e37f4cb.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+    <div class="sub-part">
+      <div class="name">Md Asraful</div>
+      <div
+        *ngFor="let item of messageList"
+        (click)="onSelectMessageItem(item?.index)"
+      >
+        <div
+          [class]="editMode ? `pex ee  ${ activelayer == item.index? 'indi-border':''} ` : ''"
+          *ngIf="item.type == 'text'"
+        >
+          <div class="block-box">
+            <div class="button" (click)="createBlock(item.index)">
+              <img src="icon/other/blog-svgrepo-com.png" alt="" />
+            </div>
+            <div class="button" (click)="changePosition(item.index, true)">
+              <img src="icon/other/Group 59.png" alt="" />
+            </div>
+            <div class="button" (click)="deleteItem(item.index)">
+              <img src="icon/other/Group 58.png" alt="" />
+            </div>
+          </div>
+
+          <br *ngIf="item.index != 0" />
+          <p>
+            {{ item.content }}
+          </p>
+          <div class="block-box">
+            <div class="button" (click)="createBlock(item.index, false)">
+              <img src="icon/other/blog-svgrepo-com.png" alt="" />
+            </div>
+            <div
+              class="button r-button"
+              (click)="changePosition(item.index, false)"
+            >
+              <img src="icon/other/Group 59.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div
+          [class]=" editMode ? ` image-box pex ee  ${ activelayer == item.index? 'indi-border':'image-box'} ` : 'image-box'"
+          *ngIf="item.type == 'photo'"
+        >
+          <div class="block-box">
+            <div class="button" (click)="createBlock(item.index)">
+              <img src="icon/other/blog-svgrepo-com.png" alt="" />
+            </div>
+            <div class="button" (click)="changePosition(item.index, true)">
+              <img src="icon/other/Group 59.png" alt="" />
+            </div>
+            <div class="button" (click)="deleteItem(item.index)">
+              <img src="icon/other/Group 58.png" alt="" />
+            </div>
+          </div>
+          <br />
+
+          <div class="file-header">Files</div>
+          <div class="photo-box-grid">
+            <div class="photo-box" *ngFor="let imageItem of item.images">
+              <div class="img-b" *ngIf="editMode">
+                <div
+                  class="icon"
+                  (click)="deletePhoto(imageItem.id, item.index)"
+                >
+                  <img src="icon/other/remove_13070620.png" alt="" />
+                </div>
+              </div>
+              <img
+                [src]="imageItem.file? imageItem.img :`${server_api}/${server_static}/${imageItem.img}`"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="block-box">
+            <div class="button" (click)="createBlock(item.index, false)">
+              <img src="icon/other/blog-svgrepo-com.png" alt="" />
+            </div>
+            <div
+              class="button r-button"
+              (click)="changePosition(item.index, false)"
+            >
+              <img src="icon/other/Group 59.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="image-box">
+        <br />
+        <div class="file-header">Ref</div>
+        <div class="ref-box">
+          <div class="ref-box-item">
+            <div class="profile-box"></div>
+            <div class="text-box">
+              <div class="name">Md Asraful</div>
+              <div class="text">
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                Ducimus, magni error necessitatibus
+              </div>
+    <div class="sub-part time">7.7.20 - 01:25:10pm</div>
+              
+            </div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+    <div class="sub-part">
+      <div class="icon options" (click)="onActive()">
+        <img src="icon/other/archive-svgrepo-com.png" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <div class="part px" *ngIf="refList.length != 0">
+    <br />
+
+    <div class="file-header">reference</div>
+
+    <div class="ref-i-box">
+      <div class="ref-box">
+        <div class="ref-box-item" *ngFor="let item of [1]">
+          <div class="profile-box">
+            <div class="icons"></div>
+          </div>
+          <div class="text-box">
+            <div class="name">Md Asraful</div>
+            <div class="photo-box-grid-1">
+              <div class="photo-box"></div>
+              <div class="photo-box"></div>
+              <!-- <div class="photo-box"></div>
+              <div class="photo-box"></div> -->
+            </div>
+            <div class="sub-part time">
+              <!-- {{getFormattedDateTime(timenumber)}} -->
+            </div>
+          </div>
+        </div>
+
+        <div class="ref-box-item">
+          <div class="profile-box">
+            <div class="icons"></div>
+          </div>
+          <div class="text-box">
+            <div class="name">Md Asraful</div>
+            <div class="text">
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ducimus,
+              magni error necessitatibus.... Lorem ipsum dolor, sit amet
+              consectetur adipisicing elit. Ducimus, magni error
+              necessitatibus.... Lorem ipsum dolor, sit amet consectetur
+              adipisicing elit. Ducimus, magni error necessitatibus.... Lorem
+              ipsum dolor, sit amet consectetur adipisicing elit. Ducimus, magni
+              error necessitatibus.... Lorem ipsum dolor, sit amet consectetur
+              adipisicing elit. Ducimus, magni error necessitatibus....
+            </div>
+            <div class="sub-part time">
+              <!-- 7.7.20 - 01:25:10pm -->
+              <!-- {{getFormattedDateTime(timenumber)}} -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="sub-part">
+      <div class="option-box">
+        <div class="icon share">
+          <img src="icon/other/Group 33.png" alt="" />
+        </div>
+        <div class="icon">
+          <img src="icon/other/Group 55.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-part time">
+      {{ getFormattedDateTime(timenumber) }}
+    </div>
+    <div class="sub-part">
+      <div class="icon send" *ngIf="editMode" (click)="sendMsg()">
+        <img src="icon/other/send-1-svgrepo-com.png" alt="" />
+      </div>
+      <!-- <div class="icon options-2">
+        <img src="icon/other/Group 54.png" alt="" />
+      </div> -->
+    </div>
+  </div>
+</div>

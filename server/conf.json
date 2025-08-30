@@ -1,0 +1,18 @@
+{
+    "bot_list": [
+        {
+            "name": "bot_1756233943282",
+            "active": true,
+            "user": false,
+            "admin": false,
+            "counts": {
+                "condition": 0,
+                "custom_actions": 4,
+                "models": 1,
+                "response": 6,
+                "scripts": 1,
+                "task": 0
+            }
+        }
+    ]
+}

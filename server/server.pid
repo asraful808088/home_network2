@@ -1,0 +1,14 @@
+
+
+@echo off
+REM %1 is the first argument: the PID to kill
+
+echo Killing process with PID %1...
+taskkill /PID %1 /F /T
+
+echo Restarting Uvicorn server...
+REM Change directory if needed, then run uvicorn
+cd /d %~dp0
+start "" uvicorn main:app --reload --port 9102
+
+echo Done.

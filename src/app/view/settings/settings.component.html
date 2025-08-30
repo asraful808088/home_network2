@@ -1,0 +1,528 @@
+<div class="main" *ngIf="loadingStage != 'panding'">
+  <div class="restart-permission-box" *ngIf="botpermission">
+    <div class="box">
+      <div class="close-box">
+        <div class="close-icon" (click)="clearbotPermission()">
+          <img src="icon/other/delete_2.png" alt="" />
+        </div>
+      </div>
+      <div class="sub-box">
+        <div class="txt">
+          To change the bot's active status, you must restart the server. Do you
+          want to proceed?
+        </div>
+        <div class="button-box">
+          <div class="button" (click)="botStatusChangePermission(true)">
+            Yes
+          </div>
+          <div class="button" (click)="botStatusChangePermission(false)">
+            No
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-dialog-box *ngIf="access_user_info">
+    <div class="frame">
+      <div class="close-box">
+        <div class="close" (click)="closeDiglog()">Close</div>
+      </div>
+      <div class="box">
+        <h3>Your Path</h3>
+        <div class="add_button">
+          <input type="text" [(ngModel)]="path_name" />
+        </div>
+        <div class="add_button button" (click)="addAccessPath()">Add Path</div>
+      </div>
+    </div>
+  </app-dialog-box>
+
+  <div class="admin-box">
+    <div class="part">
+      <div class="header-with-selector">
+        <h3>
+          <span>Access end-point</span>
+        </h3>
+      </div>
+      <div class="list-item">
+        <app-loading-banner *ngIf="loadPageStatus1==1" [state]="loadPageStatus1"  />
+
+             <div  *ngIf="loadPageStatus1==3">
+
+
+
+                 
+        <div class="litem" *ngFor="let item of path_doc"  >
+          <div class="profile-box">
+            <div class="pic-box">
+              <div class="pic">
+                <img src="icon/other/man.png" alt="" />
+              </div>
+            </div>
+            <div class="module-box">
+              <div class="sub-item">
+                <div class="head">
+                  <span>Information</span>
+                  <span
+                    class="icon"
+                    (click)="changeExpend_user_access_info(item)"
+                  >
+                    <img src="icon/other/Group 60.png" alt="" />
+                  </span>
+                </div>
+                <div class="txt-item">
+                  <span class="icon">
+                    <img src="icon/other/pngwing.com (1).png" alt="" /> </span
+                  ><span class="txt">{{ item.username }}</span>
+                </div>
+                <div class="txt-item">
+                  <span class="icon">
+                    <img src="icon/other/pngwing.com.png" alt="" /> </span
+                  ><span class="txt">{{ item.email }}</span>
+                </div>
+              </div>
+              <div class="sub-item">
+                <div
+                  class="sub-item-i"
+                  (click)="onChangeAccessElement(item, 0, selectPathVar?.id)"
+                  *ngIf="selectPathVar && selectPathVar?.email == item?.email"
+                >
+                  <div class="icon">
+                    <img src="icon/other/access-control.png" alt="" />
+                  </div>
+                  <div class="txt">
+                    <div>{{ selectPathVar.access }}</div>
+                    <div>Access</div>
+                  </div>
+                </div>
+                <div
+                  class="sub-item-i"
+                  (click)="onChangeAccessElement(item, 1, selectPathVar?.id)"
+                  *ngIf="selectPathVar && selectPathVar?.email == item?.email"
+                >
+                  <div class="icon">
+                    <img src="icon/other/delete.png" alt="" />
+                  </div>
+                  <div class="txt">
+                    <div>{{ selectPathVar.delete_access }}</div>
+                    <div>Delete</div>
+                  </div>
+                </div>
+
+                <div
+                  class="sub-item-i"
+                  (click)="onChangeAccessElement(item, 2, selectPathVar?.id)"
+                  *ngIf="selectPathVar && selectPathVar?.email == item?.email"
+                >
+                  <div class="icon">
+                    <img src="icon/other/file-storage.png" alt="" />
+                  </div>
+                  <div class="txt">
+                    <div>
+                      {{ selectPathVar.upload_access }}
+                    </div>
+                    <div>Upload</div>
+                  </div>
+                </div>
+
+                <div
+                  class="sub-item-i"
+                  (click)="onChangeAccessElement(item, 3)"
+                >
+                  <div class="icon">
+                    <img src="icon/other/file-storage.png" alt="" />
+                  </div>
+                  <div class="txt">
+                    <div>{{ item.full_access ? "True" : "False" }}</div>
+                    <div>Full Access</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            [class]="
+              store_user_access_info?.email == item.email
+                ? 'item-box'
+                : 'item-box info-box-2-deactive'
+            "
+          >
+            <h4 class="head">
+              <span>Path-List</span>
+              <span class="icon" (click)="changeExpend_user_access_info(null)">
+                <img src="icon/other/delete_2.png" alt="" />
+              </span>
+            </h4>
+            <div class="sub-list-item-box">
+              <div
+                [class]="
+                  selectPathVar?.email == item?.email &&
+                  selectPathVar?.username == item?.username &&
+                  item2?.id == selectPathVar?.id
+                    ? 'sub-list-item-box-s-item active_path '
+                    : 'sub-list-item-box-s-item  '
+                "
+                *ngFor="let item2 of item['path_items']"
+                (click)="selectPath(item, item2)"
+              >
+                <div class="txt">
+                  {{ item2.path }}
+                </div>
+                <div class="icon" (click)="deleteAccessPath(item, item2.id)">
+                  <img src="icon/other/trash-icon.png" alt="" />
+                </div>
+              </div>
+
+              <div
+                class="sub-list-item-box-s-add-item"
+                (click)="addAccessInfo(item)"
+              >
+                Add Path-Item
+              </div>
+            </div>
+          </div>
+        </div>
+
+             </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </div>
+    </div>
+    <div class="part">
+      <h3>Create Request</h3>
+      <div class="list-item">
+        <app-loading-banner *ngIf="loadPageStatus2==1" [state]="loadPageStatus2"  />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div  *ngIf="loadPageStatus2==3"  >
+
+
+
+
+
+        <div class="user-list-item" *ngFor="let item of request_item">
+          <div class="itemx">
+            <div
+              class="profile-box profile-box-req"
+              (click)="
+                store_user_info?.email == item.email
+                  ? changeExpend_user_info(null)
+                  : changeExpend_user_info(item)
+              "
+            >
+              <img src="icon/other/man.png" alt="" />
+            </div>
+            <div class="p-info-box">
+              <div class="info-box">
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/pngwing.com.png" alt="" />
+                  </div>
+                  <div class="txt" [title]="item.email">{{ item.email }}</div>
+                </div>
+
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/pngwing.com (1).png" alt="" />
+                  </div>
+                  <div class="txt" [title]="item.username">
+                    {{ item.username }}
+                  </div>
+                </div>
+
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/id.png" alt="" />
+                  </div>
+                  <div class="txt" [title]="item._id">{{ item._id }}</div>
+                </div>
+              </div>
+
+              <div
+                [class]="
+                  store_user_info?.email == item.email
+                    ? 'info-box info-box-2 '
+                    : 'info-box info-box-2 info-box-2-deactive'
+                "
+              >
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/management.png" alt="" />
+                  </div>
+                  <div class="txt">{{ item.role }}</div>
+                </div>
+
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/request.png" alt="" />
+                  </div>
+                  <div class="txt">{{ item.request }}</div>
+                </div>
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/block.png" alt="" />
+                  </div>
+                  <div class="txt">{{ item.request }}</div>
+                </div>
+                <div class="item">
+                  <div class="icon">
+                    <img src="icon/other/schedule.png" alt="" />
+                  </div>
+                  <div class="txt">
+                    {{ convertTimestampToDate(item.create_time) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="itemxx">
+            <div class="button" (click)="resonseOfReq(item, false)">Reject</div>
+            <div class="button" (click)="resonseOfReq(item)">Accept</div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-2">
+    <div class="part">
+      <h3>Bot - Settings</h3>
+      <div class="bot-items">
+
+
+
+
+  <app-loading-banner *ngIf="loadPageStatus3==1" [state]="loadPageStatus3"  />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div  *ngIf="loadPageStatus3==3">
+
+
+          
+
+
+        <div class="item" *ngFor="let item of all_bot_list_items">
+          <div class="sub-part">
+            <div class="icon">
+              <img src="icon/other/Group 61.png" alt="" />
+            </div>
+          </div>
+          <div class="sub-part">
+            <div class="l-item">
+              <div class="label">name</div>
+              <div class="value">#{{ item.name }}</div>
+            </div>
+            <div class="value-items">
+              <div class="l-item">
+                <div class="label">Responses</div>
+                <div class="value">{{ item.counts?.response }}</div>
+              </div>
+
+              <div class="l-item">
+                <div class="label">C_Responses</div>
+                <div class="value">{{ item.counts?.custom_actions }}</div>
+              </div>
+              <div class="l-item">
+                <div class="label">Scripts</div>
+                <div class="value">{{ item.counts?.scripts }}</div>
+              </div>
+            </div>
+            <div class="value-items">
+              <div class="l-item">
+                <div class="label">User</div>
+                <div class="value" (click)="onUpdate(item.name, 'user')">
+                  {{ item.user }}
+                </div>
+              </div>
+              <div class="l-item">
+                <div class="label">Active</div>
+                <div class="value" (click)="onUpdate(item.name, 'active')">
+                  {{ item.active }}
+                </div>
+              </div>
+              <div class="l-item">
+                <div class="label">Admin</div>
+                <div class="value" (click)="onUpdate(item.name, 'admin')">
+                  {{ item.admin }}
+                </div>
+              </div>
+
+              <div class="l-item">
+                <div class="label">Remove</div>
+                <div class="value" (click)="onDelete(item.name)">Delete</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <label for="botinjector" class="add-button">
+          <input
+            type="file"
+            name=""
+            id="botinjector"
+            (input)="onFileCatch($event)"
+          />
+          Bot Inject
+        </label>
+      </div>
+    </div>
+    <div class="part">
+      <h3>Power Options</h3>
+      <div class="options-items">
+        <div class="item" (click)="shutdownM()">
+          <div class="icon">
+            <img src="icon/other/power_17003638.png" alt="" />
+          </div>
+          <div class="txt">Off</div>
+        </div>
+        <div class="item" (click)="onRestart()">
+          <div class="icon">
+            <img src="icon/other/refresh_17433210.png" alt="" />
+          </div>
+          <div class="txt">Restart</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-check-auth *ngIf="loadingStage == 'panding'" />

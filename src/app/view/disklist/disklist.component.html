@@ -1,0 +1,5 @@
+<div class="disk-box" *ngIf="loadingStage != 'panding'"  >
+    <app-localdiskbox (onDiskInfo)="onInfoChange($event)"  />
+    <app-diskinfobox  *ngIf="diskInfo"  [diskInfo]="diskInfo"   (onClose)="onCloseSide()" />
+</div>
+<app-check-auth *ngIf="loadingStage == 'panding'"/>

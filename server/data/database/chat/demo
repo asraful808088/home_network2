@@ -1,0 +1,34 @@
+ [
+    {
+      "user_1": {
+        "id": "7b65479e-8b8a-4010-9519-e559c7091211"
+      },
+      "user_2": {
+        "id": "2442f3ee-1e0b-4fca-8e11-7b9c58342919"
+      },
+      "conv": [
+        {
+          "id": "asd-asdasd1231-asdas213123-asd123",
+          "username": "aa",
+          "txt": "hello",
+          "send_time": 1999341312312312,
+          "atta": [],
+          "role": "bot",
+          "react": {}, 
+          "is_forword": false,
+          "target": [],
+          "user_1_access": {
+            "id": "7b65479e-8b8a-4010-9519-e559c7091211",
+            "access": true,
+            "img": null
+          },
+          "user_2_access": {
+            "id": "2442f3ee-1e0b-4fca-8e11-7b9c58342919",
+            "access": true,
+            "img": null
+          }
+        }
+      ],
+      "pass_time": 1999341312312312
+    }
+  ]

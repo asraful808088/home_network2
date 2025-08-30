@@ -1,0 +1,110 @@
+<div class="head-container">
+  <!-- <div class="r-aside"></div> -->
+  <div class="item">
+    <div class="logo-item">
+      <img src="logo/Group 82.png" alt="" />
+    </div>
+
+    <div>{{ currentPath }}</div>
+  </div>
+  <div class="item">
+    <div class="icon-box"></div>
+    <div class="icon-box extrapadding-2">
+      <img src="icon/nav/primary-1.png" alt="" />
+    </div>
+    <div class="icon-box extrapadding-1" (click)="changeAsideBar()">
+      <img
+        class="extrapadding-transform-1"
+        src="icon/nav/Group 91.png"
+        alt=""
+      />
+    </div>
+    <div class="icon-box">
+      <img src="icon/other/5856.jpg" alt="" />
+    </div>
+    <div class="icon" (click)="onMenuTab()">
+      <img src="icon/other/Group 73.png" alt="" />
+    </div>
+
+    <div [class]="active_r_aside ? 'r-aside' : 'r-aside r-aside-deactive'">
+      <div class="cross-box" (click)="changeAsideBar()">
+        <img
+          class="extrapadding-transform-1"
+          src="icon/other/delete_2.png"
+          alt=""
+        />
+      </div>
+      <div class="icon-box">
+        <div class="icon-png">
+          <img
+            class="extrapadding-transform-1"
+            src="icon/other/cute-artificial-intelligence-robot-isometric-icon.png"
+            alt=""
+          />
+        </div>
+      </div>
+      <p>
+        
+        <span>Ask Me!!!</span> 
+        <span class="iconx"  (click)="resetChatMemo()" >
+          
+         <img
+            class="extrapadding-transform-1"
+            src="icon/other/refresh_17433210.png"
+            alt=""
+          />
+        </span>
+      
+      
+      
+      </p>
+      <div class="chat-box">
+        <div class="input">
+          <div class="input-box">
+            <input
+              type="text"
+              name=""
+              id=""
+              placeholder="prompt"
+              [(ngModel)]="promtInput"
+            />
+          </div>
+          <div class="send-button" (click)="onSendProps()">
+            <img src="icon/other/send-1-svgrepo-com.png" alt="" />
+          </div>
+        </div>
+        <div class="text-box">
+          <div *ngFor="let item of list_of_chat_item">
+            <div class="text-item" *ngIf="item?.role == 'user'">
+              <div class="profile-box">
+                <div class="pic">
+                  <img src="icon/other/director.png" alt="" />
+                </div>
+                <div class="name">Director</div>
+              </div>
+              <div class="txt-itemx">
+                <div class="p">
+                  {{ item.txt }}
+                </div>
+              </div>
+            </div>
+
+            <div [class]="'text-item text-item-me'" *ngIf="item?.role == 'bot'">
+              <div class="profile-box">
+                <div class="pic">
+                  <img src="icon/other/chatbot.png" alt="" />
+                </div>
+                <div class="name">Against</div>
+              </div>
+              <div class="txt-itemx">
+                <div class="p">
+                  {{ item.txt }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

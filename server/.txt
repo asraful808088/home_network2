@@ -1,0 +1,4 @@
+bcrypt
+psutil
+python-multipart
+pydantic[email]

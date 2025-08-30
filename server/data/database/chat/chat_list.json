@@ -1,0 +1,49 @@
+{
+    "data": [
+        {
+            "username": "b3832d94-44f6-4ac8-aa39-a9b55df88a57",
+            "list_of_chat_users": [
+                {
+                    "username": "b3832d94-44f6-4ac8-aa39-a9b55df88a57",
+                    "press_time": 1755107012377,
+                    "email": "oo@gmail.com",
+                    "user_name": "oo",
+                    "id": "b3832d94-44f6-4ac8-aa39-a9b55df88a57"
+                },
+                {
+                    "username": "7b65479e-8b8a-4010-9519-e559c7091211",
+                    "press_time": 1755153512989,
+                    "email": "pp@gmail.com",
+                    "user_name": "pp",
+                    "id": "7b65479e-8b8a-4010-9519-e559c7091211"
+                },
+                {
+                    "username": "063c4126-31cf-458a-aa68-10416c2e7be3",
+                    "press_time": 1755154151117,
+                    "email": "xx@gmail.com",
+                    "user_name": "xx",
+                    "id": "063c4126-31cf-458a-aa68-10416c2e7be3"
+                }
+            ]
+        },
+        {
+            "username": "063c4126-31cf-458a-aa68-10416c2e7be3",
+            "list_of_chat_users": [
+                {
+                    "username": "b3832d94-44f6-4ac8-aa39-a9b55df88a57",
+                    "press_time": 1755154202299,
+                    "email": "oo@gmail.com",
+                    "user_name": "oo",
+                    "id": "b3832d94-44f6-4ac8-aa39-a9b55df88a57"
+                },
+                {
+                    "username": "063c4126-31cf-458a-aa68-10416c2e7be3",
+                    "press_time": 1755165922104,
+                    "email": "xx@gmail.com",
+                    "user_name": "xx",
+                    "id": "063c4126-31cf-458a-aa68-10416c2e7be3"
+                }
+            ]
+        }
+    ]
+}

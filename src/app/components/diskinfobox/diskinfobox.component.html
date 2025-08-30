@@ -1,0 +1,81 @@
+<div class="main">
+  <div class="miter-box">
+    <app-miter
+      [hide2ndline]="true"
+      [fitContainer]="true"
+      icon="icon/other/88811_drive_hard_icon.png"
+      [mainRate]="(diskInfo?.use_side / diskInfo?.total_side) * 100"
+    />
+  </div>
+  <div class="head-1">
+    <div class="item s-item">{{ formatSize(diskInfo?.free_side) }}</div>
+
+    <div class="item d-item">
+      <div class="part">
+        <div class="label">Used</div>
+        <div>{{ formatSize(diskInfo?.use_side) }}</div>
+      </div>
+      <div class="part">
+        <div class="label">Total</div>
+        <div>{{ formatSize(diskInfo?.total_side) }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="head">
+    <span>Disk-Mount:{{ onTriming(diskInfo?.diskname) }}</span>
+    <span class="icon"  (click)="closeSide()"  >          <img src="icon/other/delete_2.png" alt="" />
+</span>
+  </div>
+  <div class="info-box">
+    <div class="i-info">
+      <div
+        class="item-with-icon"
+        *ngFor="
+          let item of [
+            {
+              icon: 'icon/other/Group 98.png',
+              txt2: diskInfo.total_dir_count,
+              txt1: 'Directory Count'
+            },
+            {
+              icon: 'icon/other/Group 99.png',
+              txt2: formatSize(diskInfo?.total_dir_size),
+              txt1: 'Directory Size'
+            },
+            {
+              icon: 'icon/other/Group 105.png',
+              txt2: diskInfo?.total_file_count, 
+              txt1: 'File Count'
+            },
+            {
+              icon: 'icon/other/Group 106.png',
+              txt2: formatSize(diskInfo?.total_file_size),
+              txt1: 'File Size'
+            }
+          ]
+        "
+      >
+        <div class="icon">
+          <img [src]="item.icon" alt="" />
+        </div>
+        <div class="txt">{{item.txt1}}</div>
+        <!-- <div class="size">.99KB</div> -->
+        <div class="size">{{ item.txt2 }}</div>
+      </div>
+    </div>
+    <div class="more-info">
+      <div
+        class="item-with-icon"
+        *ngFor="let item of diskInfo?.list_of_file_ext"
+      >
+        <div class="icon">
+          <img src="icon/other/Group 108.png" alt="" />
+        </div>
+        <div class="txt">{{ item.name }}</div>
+        <div class="size">{{ item.ext }}</div>
+        <!-- <div class="size">.99(C)</div> -->
+        <div class="size">{{ formatSize(item.size) }}</div>
+      </div>
+    </div>
+  </div>
+</div>

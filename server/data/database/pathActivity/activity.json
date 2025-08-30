@@ -1,0 +1,62 @@
+{
+    "data": [
+        {
+            "email": "oo@gmail.com",
+            "username": "oo",
+            "img": null,
+            "full_access": true,
+            "path_items": [
+                {
+                    "id": "89e68de1-5587-11f0-9d8f-b158c8645a34",
+                    "path": "D:\\",
+                    "access": true,
+                    "delete_access": false,
+                    "upload_access": true
+                },
+                {
+                    "id": "12bb4d34-7875-11f0-a6bb-18c04dfcb989",
+                    "path": "D:\\asdasd",
+                    "access": true,
+                    "delete_access": false,
+                    "upload_access": false
+                }
+            ]
+        },
+        {
+            "email": "sfd1a@gmail.com",
+            "username": "asda11sd213123123",
+            "img": null,
+            "full_access": false,
+            "path_items": [
+                {
+                    "id": "d3348bea-559f-11f0-a642-d4e3f6b5fc28",
+                    "path": "C:\\",
+                    "access": true,
+                    "delete_access": true,
+                    "upload_access": false
+                }
+            ]
+        },
+        {
+            "email": "sfda@gmail.com",
+            "username": "asdasd213123123",
+            "img": null,
+            "full_access": false,
+            "path_items": []
+        },
+        {
+            "email": "sdasd@gmail.com",
+            "username": "asdasdasd",
+            "img": null,
+            "full_access": false,
+            "path_items": []
+        },
+        {
+            "email": "xx@gmail.com",
+            "username": "xx",
+            "img": null,
+            "full_access": true,
+            "path_items": []
+        }
+    ]
+}

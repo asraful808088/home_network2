@@ -1,0 +1,185 @@
+.backframe {
+  height: 100vh;
+  width: 100%;
+  inset: 0;
+  position: fixed;
+  z-index: 9999999999999999999999;
+  transform: translateX(-150%);
+  transition: 0.2s;
+  display: none;
+  .mobile-nav {
+    max-width: 400px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background-color: #262626;
+    position: relative;
+    z-index: 999999999999999999999;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    // display: none;
+    .logo-blog {
+      width: 100%;
+      display: flex;
+      position: relative;
+      align-items: center;
+
+      .icon {
+        width: 50px;
+        position: relative;
+        margin-right: 10px;
+      }
+      .txt {
+        font-size: 22px;
+        font-family: "Nova Oval";
+        font-weight: 500;
+        color: white;
+      }
+    }
+    .menu-box {
+      padding-left: 10px;
+      width: 100%;
+      flex-grow: 1;
+      
+      .item {
+        margin-top: 30px;
+        cursor: pointer;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        .icon {
+          width: 20px;
+          margin-right: 20px;
+          .icon-s-l {
+            transform: scale(1.6) translateX(10%);
+          }
+          .icon-s-s {
+            transform: scale(0.98);
+          }
+        }
+
+        .txt {
+          font-size: 18px;
+          color: white;
+          font-family: "Carter One";
+          flex-grow: 1;
+        }
+        .active-s-i{
+          width: 7px;
+          height: 20px;
+          background-color: white;
+          border-radius: 10px;
+        }
+      }
+      
+    }
+    .ex-menu-box {
+      padding-left: 10px;
+
+      height: 60px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      .item {
+        cursor: pointer;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        .icon {
+          width: 20px;
+          margin-right: 10px;
+        }
+        .txt {
+          font-size: 18px;
+          font-family: "Nova Oval";
+          font-weight: 500;
+          color: white;
+        }
+      }
+    }
+  }
+}
+.active-menu {
+  transform: translateX(0%);
+}
+
+.nav-bar {
+  width: 90px;
+  height: 100vh;
+  background-color: #262626;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 999999999999999999999;
+  position: relative;
+  .logout {
+    height: 30px;
+    margin: auto;
+    cursor: pointer;
+    padding: 2px;
+  }
+  .logo {
+    width: 50px;
+    aspect-ratio: 1/1;
+    margin: auto;
+  }
+  .nav-box {
+    width: 100%;
+    flex-grow: 1;
+    padding-top: 5px;
+    .nav-item {
+      height: 40px;
+      width: 100%;
+      display: flex;
+      margin-top: 10px;
+      .active-indi {
+        width: 5px;
+        height: 100%;
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+        margin-right: 5px;
+      }
+      .active-nav {
+        background-color: white;
+      }
+      .icon-box {
+        cursor: pointer;
+        flex-grow: 1;
+        height: 100%;
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .icon-box-active {
+        background-color: rgb(255, 255, 255);
+      }
+      .icon-b {
+        height: 22px;
+        margin-right: 10px;
+      }
+    }
+  }
+}
+
+@media (max-width: 630px) {
+  .nav-bar {
+    display: none;
+  }
+  .backframe {
+    display: block;
+
+  }
+  .mobile-nav {
+    display: block;
+  }
+}

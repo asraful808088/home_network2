@@ -1,0 +1,254 @@
+<div class="main">
+  <div class="grid-1">
+    <div class="item1 grid-item">
+      <div class="part">
+        <div class="s-part">
+          <h2>System</h2>
+          <div class="text-blog">
+            <div class="head-2">
+              {{ this.systemInfo?.os?.os_name ?? "Loading" }}
+            </div>
+            <div class="time-and-re">
+              <div class="bit txt">
+                System Type-{{
+                  this.systemInfo?.os?.os_architecture ?? "Loading"
+                }}
+              </div>
+              <div class="bit txt">
+                {{ this.systemInfo?.startup_info?.hostname ?? "Loading" }}
+              </div>
+              <div class="rem txt">
+                Running for
+                {{ this.systemInfo?.startup_info?.duration ?? "Loading" }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="part">
+        <div class="icon">
+          <img src="icon/other/Group 1060011.png" alt="" />
+        </div>
+      </div>
+    </div>
+    <div class="item2 grid-item">
+      <div class="part part-2">
+        <div class="s-part s-part-2">
+          <div class="boxx">
+            <h2>CPU</h2>
+            <div class="txt-blog">
+              <div class="name">
+                {{ this.systemInfo?.cpu_info?.name ?? "Loading" }}
+              </div>
+              <div class="speed">
+                Speed - {{ this.systemInfo?.cpu_info?.speed ?? "Loading" }}
+              </div>
+              <div class="ct">
+                <div class="ss-part">
+                  Core-{{ this.systemInfo?.cpu_info?.cores ?? "Loading" }}
+                </div>
+                <div class="ss-part">
+                  Thread-{{ this.systemInfo?.cpu_info?.threads ?? "Loading" }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="boxx">
+            <h2>RAM</h2>
+            <div class="txt-blog">
+              <div class="name"></div>
+              <div class="speed">
+                Installed -Memory -
+                {{ this.systemInfo?.ram_info[0] ?? "Loading" }}GB
+              </div>
+              <div class="speed">
+                Speed - {{ this.systemInfo?.ram_info[1] ? "(" : ""
+                }}<span *ngFor="let item of this.systemInfo?.ram_info[1]">
+                  {{ item }} </span
+                >{{ this.systemInfo?.ram_info[1] ? ")" : "" }} MHz
+              </div>
+              <div class="speed">
+                Configured Voltage (V): (<span
+                  *ngFor="let item of this.systemInfo?.ram_info[2]"
+                >
+                  {{ item }} </span
+                >)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="part">
+        <div class="icon">
+          <img src="icon/other/processor_17460804.png" alt="" />
+        </div>
+      </div>
+    </div>
+    <div class="item3 grid-item">
+      <div class="s-blog">
+        <h2>Storage</h2>
+        <div class="box">
+          <div class="box-part box-part-2">
+            <!-- <div class="miter">
+              <div class="frame">
+                <app-miter001 [fitContainer]="true" />
+              </div>
+            </div>
+            <div class="txt-box">
+              <h3>HDD</h3>
+              <p>200 GB Free of 500 GB</p>
+            </div>
+          </div>
+          <div class="box-part">
+
+
+
+ -->
+
+            <div class="miter-2">
+              <div class="rate-box">
+                {{
+                  systemInfo?.disk_info?.total_free_gb
+                    ? checkRate(
+                        systemInfo?.disk_info?.total_free_gb,
+                        systemInfo?.disk_info?.total_disk_gb
+                      )
+                    : "Loading"
+                }}%
+              </div>
+              <div class="frame">
+                <app-miter001 [fitContainer]="true" [mainRate]="systemInfo?.disk_info?.total_free_gb
+                    ? checkRate(
+                        systemInfo?.disk_info?.total_free_gb,
+                        systemInfo?.disk_info?.total_disk_gb
+                      )
+                    :0" />
+              </div>
+            </div>
+
+            <div class="txt-box-2">
+              <h3>Storage Information</h3>
+              <p>
+                {{ this.systemInfo?.disk_info?.total_free_gb ?? "Loading" }} GB
+                Free of
+                {{ this.systemInfo?.disk_info?.total_disk_gb ?? "Loading" }} GB
+              </p>
+              <p>
+                {{
+                  systemInfo?.disk_info?.total_disk_gb
+                    ? systemInfo?.disk_info?.total_disk_gb -
+                      systemInfo?.disk_info?.total_free_gb
+                    : "Loading"
+                }}
+                GB Used
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="item4 grid-item">
+      <div class="s-blog">
+        <h2>System Info</h2>
+        <div class="box">
+          <div class="box-part">
+            <div class="icon-box">
+              <div class="icon">
+                <img src="icon/other/cpu.png" alt="" />
+              </div>
+            </div>
+            <div class="miter">
+              <div class="frame">
+                <app-miter
+                  [fitContainer]="true"
+                  [mainRate]="
+                    this.systemInfo?.system_user_rate?.cpu_usage_percent
+                  "
+                  [avgRate]="
+                    this.systemInfo?.system_user_rate?.cpu_usage_percent
+                  "
+                />
+              </div>
+            </div>
+            <div class="txt-box">
+              <h3>CPU</h3>
+              <p>
+                {{
+                  this.systemInfo?.system_user_rate?.cpu_usage_percent ??
+                    "Loading"
+                }}% Used of 100%
+              </p>
+            </div>
+          </div>
+          <div class="box-part">
+            <div class="icon-box">
+              <div class="icon">
+                <img class="scale-1" src="icon/other/Group 107.png" alt="" />
+              </div>
+            </div>
+
+            <div class="miter">
+              <div class="frame">
+                <app-miter
+                  [fitContainer]="true"
+                  [mainRate]="
+                    this.systemInfo?.system_user_rate?.ram_usage?.free_gb
+                  "
+                  [avgRate]="
+                    this.systemInfo?.system_user_rate?.ram_usage?.free_gb
+                  "
+                />
+              </div>
+            </div>
+            <div class="txt-box">
+              <h3>RAM</h3>
+              <p>
+                {{
+                  this.systemInfo?.system_user_rate?.ram_usage?.free_gb ??
+                    "Loading"
+                }}% Used of 100%
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="item5 grid-item">
+      <div class="s-blog">
+        <div class="ss-part">
+          <div class="icon last-icon">
+            <img src="icon/other/hourglass_10269782.png" alt="" />
+          </div>
+          <h3 class="txt">Boot</h3>
+        </div>
+        <div class="ss-part ss-part-2">
+          <div class="lwv lwv-1">
+            <div class="l">During</div>
+            <div class="v">
+              {{ this.systemInfo?.startup_info?.duration ?? "Loading" }}
+            </div>
+          </div>
+          <div class="lwv lwv-2">
+            <div class="l">Uptime</div>
+            <div class="v">
+              {{ this.systemInfo?.startup_info?.uptime ?? "Loading" }}
+            </div>
+          </div>
+
+          <div class="lwv lwv-4">
+            <div class="l">Hostname</div>
+            <div class="v">
+              {{ this.systemInfo?.startup_info?.hostname ?? "Loading" }}
+            </div>
+          </div>
+          <div class="lwv lwv-5">
+            <div class="l">Boot Time</div>
+            <div class="v">
+              {{ this.systemInfo?.startup_info?.formatted_time ?? "Loading" }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

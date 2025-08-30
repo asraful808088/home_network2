@@ -1,0 +1,241 @@
+<div class="banner-boxx"  *ngIf="loadingBanner==1"  >
+  <app-loading-banner />
+</div>
+<div class="main" *ngIf="loadingStage != 'panding'">
+  <div
+    [class]="active_options_list ? 'option-box open-option-box' : 'option-box'"
+  >
+    <div class="search-box">
+      <div class="icon">
+        <img
+          src="icon/other/[CITYPNG.COM]Magnifying Glass, Search White Icon Transparent PNG - 2000x2000.png"
+          alt=""
+        />
+      </div>
+      <input type="text" name="" id="" placeholder="Search Here...." />
+    </div>
+
+    <div class="tabframe">
+      <div class="button-item-box">
+        <div
+          [class]="
+            current_index == 1
+              ? 'active-button-item button-item'
+              : ' button-item'
+          "
+          (click)="onTabChange(1)"
+        >
+          <div>Inbox</div>
+          <div class="active-line">
+            <div *ngIf="current_index == 1" class="active"></div>
+          </div>
+        </div>
+        <div
+          [class]="
+            current_index == 2
+              ? 'active-button-item button-item'
+              : ' button-item'
+          "
+          (click)="onTabChange(2)"
+        >
+          <div>Active</div>
+          <div class="active-line">
+            <div *ngIf="current_index == 2" class="active"></div>
+          </div>
+        </div>
+        <div
+          [class]="
+            current_index == 3
+              ? 'active-button-item button-item'
+              : ' button-item'
+          "
+          (click)="onTabChange(3)"
+        >
+          <div>Users</div>
+          <div class="active-line">
+            <div *ngIf="current_index == 3" class="active"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-box" *ngIf="current_index == 1">
+      <div
+        class="chat-user-item"
+        *ngFor="let item of list_of_inbox_items"
+        (click)="onUserTab(item.id)"
+      >
+        <div class="profile-box">
+          <div class="icon">
+            <img src="icon/other/5856.jpg" alt="" />
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="msg">{{ item.user_name }}</div>
+          <div class="time">{{ item.email }}</div>
+        </div>
+        <div class="profile-box-2"></div>
+      </div>
+    </div>
+
+    <div class="list-box" *ngIf="current_index == 2">
+      <div class="chat-user-item" *ngFor="let item of list_of_active_users">
+        <div class="profile-box">
+          <div class="icon">
+            <img src="icon/other/5856.jpg" alt="" />
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="msg">{{ item.name }}</div>
+          <div class="time">{{ item.email }}</div>
+        </div>
+        <div class="profile-box-2"></div>
+      </div>
+    </div>
+
+    <div class="list-box" *ngIf="current_index == 3">
+      <div
+        class="chat-user-item"
+        *ngFor="let item of list_of_users"
+        (click)="onUserTab(item.id)"
+      >
+        <div class="profile-box">
+          <div class="icon">
+            <img src="icon/other/5856.jpg" alt="" />
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="msg">{{ item.username }}</div>
+          <div class="time">{{ item.email }}</div>
+        </div>
+        <div class="profile-box-2"></div>
+      </div>
+    </div>
+    <!--     
+<div class="list-box">
+      <div
+        class="chat-user-item"
+        *ngFor="
+          let item of list_of_active_users
+        "
+      >
+        <div class="profile-box">
+          <div class="icon">
+            <img src="icon/other/5856.jpg" alt="" />
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="msg">Message</div>
+          <div class="time">12/02/12 - 01:20:34pm</div>
+        </div>
+        <div class="profile-box-2"></div>
+      </div>
+    </div> -->
+  </div>
+  <div class="chat-box">
+    <div class="head-bar" *ngIf="conv_list?.chats">
+      <div class="part part-p">
+        <div class="icon"></div>
+        <div class="name">
+          <div class="user">
+            {{ conv_list.info.username }}
+          </div>
+          <!-- <div class="active-status" >
+            Inactive
+          </div> -->
+        </div>
+      </div>
+      <div class="part">
+        <div class="option-icon">
+          <img src="icon/other/Group 61.png" alt="" />
+        </div>
+        <div class="option-icon ex-p">
+          <img src="icon/other/Group 63.png" alt="" />
+        </div>
+        <div
+          class="option-icon open-option-icon ex-p"
+          (click)="openOptionsBox()"
+        >
+          <img src="icon/other/Group 60.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="text-box" *ngIf="conv_list?.chats">
+      <div class="message-box">
+        <!-- <div
+          [class]="userInfo.username == item.username ? 'text-item text-item-me' : 'text-item'"
+          *ngFor="
+            let item of conv_list?.chats
+          "
+        >
+          <div class="u-name">{{ `@${item.username}` }}</div>
+          <div class="message">{{item.txt}}</div>
+          <div class="s-date">{{ `${dateConverter(item.send_time)}` }}</div>
+
+        </div> -->
+        <div *ngIf="showMsgBox" class="text-item-me">
+          <app-message-item-box
+            [conv_list]="conv_list"
+            (onSelect)="onMsgSelectBox($event)"
+            [tempTxt]="tempText"
+            [fileList]="tempFile"
+            (onClose)="onCloseBlox($event)"
+            (onNewmsg)="onNewMsgBox($event)"
+          />
+        </div>
+        <div
+          *ngFor="let item of conv_list?.chats"
+          [class]="
+            userInfo.username == item.username
+              ? 'text-item text-item-me'
+              : 'text-item'
+          "
+        >
+          <app-message-item-box
+            [messageList]="item.msg"
+            [editMode]="false"
+            [conv_list]="conv_list"
+            (onSelect)="onMsgSelectBox($event)"
+            (onClose)="onCloseBlox($event)"
+            [timenumber]="item.send_time"
+            [me_c]="userInfo.username == item.username"
+            (onOption)="onOption(item)"
+            [show_options]="active_options?.id == item.id"
+          />
+        </div>
+      </div>
+      <div class="inputbox">
+        <!-- <div class="options-box">
+            <div class="option"><img src="icon/other/icons8-attachment-100.png" alt=""></div>
+
+        </div> -->
+        <div class="input-box">
+          <textarea
+            name=""
+            id=""
+            placeholder="text..."
+            [value]="tempText"
+            (input)="onTyping($event)"
+          ></textarea>
+        </div>
+        <div class="options-box-2">
+          <label for="files">
+            <div class="send">
+              <input
+                type="file"
+                class="file-button"
+                name=""
+                id="files"
+                multiple
+                (change)="onFile($event)"
+              />
+              <img src="icon/other/Group 64.png" alt="" />
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-check-auth *ngIf="loadingStage == 'panding'" />

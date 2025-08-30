@@ -1,0 +1,40 @@
+.miter-with-card{
+    width: 100%;
+    aspect-ratio: 2.2/1;
+    background-color: #2F3C53;
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(.0,.0,.0,.3);
+    .item{
+        width: 50%;
+        height: 100%;
+        
+        &:nth-child(1){
+            display: flex;
+            align-items: center;
+        }
+        &:nth-child(2){
+           padding: 10px;
+           color: white;
+           padding-top: 30px;
+           font-size: 20px;
+        }
+        .info-2{
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            margin-top: 15px;
+            justify-content: space-between;
+            .info-item{
+                width: 50%;
+            }
+        }
+        .info-3{
+            width: 100%;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+    }
+}

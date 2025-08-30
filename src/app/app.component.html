@@ -1,0 +1,4 @@
+<main class="main-body" >
+  <app-navbar  *ngIf="userInfo" [showMenu]="openMenu"  (onCloseNav)="onCloseMenu()" />
+  <app-dynamicbody   (onMenuFile)="onCloseMenu()" />
+</main>

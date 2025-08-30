@@ -1,0 +1,130 @@
+<div>
+  <div
+    [class]="showMenu ? 'backframe active-menu' : 'backframe'"
+    (click)="onClose()"
+  >
+    <div class="mobile-nav">
+      <div class="logo-blog">
+        <div class="icon">
+          <img src="logo/Group 82.png" alt="" />
+        </div>
+        <div class="txt">LAN-Shield</div>
+      </div>
+
+      <div class="menu-box">
+        <div class="item" (click)="onChangeNavIndex('/')">
+          <div class="icon">
+            <img
+              class="icon-s-l"
+              src="icon/nav/dashboard-svgrepo-com-1.png"
+              alt=""
+            />
+          </div>
+          <div class="txt">Dashboard</div>
+          <div class="active-s-i" *ngIf="currentPath == '/'" ></div>
+        </div>
+
+        <div class="item" (click)="onChangeNavIndex('/disklist')">
+          <div class="icon">
+            <img
+              class="icon-s-s"
+              src="icon/nav/storage-svgrepo-com-1.png"
+              alt=""
+            />
+          </div>
+          <div class="txt">Disklist</div>
+          <div class="active-s-i" *ngIf="currentPath == '/disklist'"></div>
+
+        </div>
+
+        <div class="item" (click)="onChangeNavIndex('/chat')">
+          <div class="icon">
+            <img src="icon/nav/chat-round-line-svgrepo-com-1.png" alt="" />
+          </div>
+          <div class="txt">Chat</div>
+          <div class="active-s-i" *ngIf="currentPath == '/chat'   || currentPath.includes('/chat')"></div>
+
+        </div>
+
+        <div class="item" (click)="onChangeNavIndex('/settings')">
+          <div class="icon">
+            <img src="icon/nav/setting-svgrepo-com.png" alt="" />
+          </div>
+          <div class="txt">Settings</div>
+          <div class="active-s-i" *ngIf="currentPath == '/settings'"></div>
+
+        </div>
+      </div>
+
+      <div class="ex-menu-box">
+        <div class="item">
+          <div class="icon">
+            <img src="icon/nav/logout-svgrepo-com.png" alt="" />
+          </div>
+          <div class="txt">Logout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar" *ngIf="this.currentPath != '/auth'">
+    <div class="logo">
+      <img src="logo/Group 82.png" alt="" />
+    </div>
+    <div class="nav-box">
+      <div
+        class="nav-item"
+        *ngFor="
+          let item of [
+            {
+              icon: 'icon/nav/dashboard-svgrepo-com-1.png',
+              active_icon: 'icon/nav/dashboard-svgrepo-com.png',
+              index: 0,
+              path: '/'
+            },
+            {
+              icon: 'icon/nav/storage-svgrepo-com-1.png',
+              active_icon: 'icon/nav/storage-svgrepo-com.png',
+              index: 1,
+              path: '/disklist'
+            },
+            {
+              icon: 'icon/nav/chat-round-line-svgrepo-com-1.png',
+              active_icon: 'icon/nav/chat-round-line-svgrepo-com.png',
+              index: 3,
+              path: '/chat'
+            },
+
+            {
+              icon: 'icon/nav/setting-svgrepo-com.png',
+              active_icon: 'icon/nav/setting-svgrepo-com-1.png',
+              index: 4,
+              path: '/settings'
+            }
+          ]
+        "
+        (click)="onChangeNavIndex(item.path)"
+      >
+        <div
+          [class]="
+            currentPath == item.path ? 'active-indi active-nav' : 'active-indi'
+          "
+        ></div>
+        <div
+          [class]="
+            currentPath == item.path ? 'icon-box icon-box-active' : 'icon-box'
+          "
+        >
+          <div class="icon-b">
+            <img
+              [src]="currentPath == item.path ? item.active_icon : item.icon"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="logout" (click)="logout()">
+      <img src="icon/nav/logout-svgrepo-com.png" alt="" />
+    </div>
+  </div>
+</div>
